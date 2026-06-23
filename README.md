@@ -50,6 +50,10 @@ spec-driven-eval/
 │   ├── spec-kit-walkthrough.md        ← step-by-step
 │   ├── openspec-walkthrough.md        ← step-by-step
 │   └── what-i-learned.md              ← meta observations
+├── graphify-evaluation/               ← knowledge graph tool evaluation
+│   ├── README.md                      ← overview
+│   ├── small-corpus/                  ← 9-doc synthetic evaluation
+│   └── real-corpus/                   ← 40-file demo1 stress test
 └── .github/workflows/ci.yml
 ```
 

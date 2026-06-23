@@ -1,0 +1,613 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "hyperedges": [
+      {
+        "id": "jwt_auth_flow",
+        "label": "JWT \u9274\u6743\u5fc5\u586b\u5b57\u6bb5\u6cbb\u7406\u95ed\u73af",
+        "nodes": [
+          "02_auth_required_fields_ks_conv_002",
+          "01_jwt_exp_claim",
+          "src_jwt_auth",
+          "tests_test_jwt_auth",
+          "jwt_decode_require"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 0.95,
+        "source_file": "lessons/01-jwt-exp-claim.md"
+      },
+      {
+        "id": "db_session_resource_management",
+        "label": "DB Session \u8d44\u6e90\u7ba1\u7406\u95ed\u73af",
+        "nodes": [
+          "05_context_manager_ks_conv_005",
+          "02_db_session_leak",
+          "src_db_session",
+          "context_manager_with"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 0.95,
+        "source_file": "lessons/02-db-session-leak.md"
+      },
+      {
+        "id": "spec_review_quality_gate",
+        "label": "Spec Review \u8d28\u91cf\u95e8\u7981",
+        "nodes": [
+          "01_spec_review_checklist_ks_proc_001",
+          "03_rate_limiter_off_by_one",
+          "sc_success_criteria",
+          "01_pure_function_style_ks_conv_001"
+        ],
+        "relation": "form",
+        "confidence": "INFERRED",
+        "confidence_score": 0.85,
+        "source_file": "process/01-spec-review-checklist.md"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "label": "\u89c4\u8303 #01: Pure Function \u98ce\u683c (KS-CONV-001)",
+      "file_type": "document",
+      "source_file": "conventions/01-pure-function-style.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "01_pure_function_style_ks_conv_001",
+      "community": 1,
+      "norm_label": "\u89c4\u8303 #01: pure function \u98ce\u683c (ks-conv-001)"
+    },
+    {
+      "label": "\u89c4\u8303 #02: \u8ba4\u8bc1\u6a21\u5757\u5fc5\u586b\u5b57\u6bb5 (KS-CONV-002)",
+      "file_type": "document",
+      "source_file": "conventions/02-auth-required-fields.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "02_auth_required_fields_ks_conv_002",
+      "community": 0,
+      "norm_label": "\u89c4\u8303 #02: \u8ba4\u8bc1\u6a21\u5757\u5fc5\u586b\u5b57\u6bb5 (ks-conv-002)"
+    },
+    {
+      "label": "\u89c4\u8303 #05: \u8d44\u6e90\u5fc5\u987b\u7528 context manager (KS-CONV-005)",
+      "file_type": "document",
+      "source_file": "conventions/05-context-manager.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "05_context_manager_ks_conv_005",
+      "community": 2,
+      "norm_label": "\u89c4\u8303 #05: \u8d44\u6e90\u5fc5\u987b\u7528 context manager (ks-conv-005)"
+    },
+    {
+      "label": "\u8e29\u5751 #01: JWT \u5fc5\u987b\u8bbe\u7f6e exp claim",
+      "file_type": "rationale",
+      "source_file": "lessons/01-jwt-exp-claim.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": "2025-11-03",
+      "author": "ks128",
+      "contributor": null,
+      "id": "01_jwt_exp_claim",
+      "community": 0,
+      "norm_label": "\u8e29\u5751 #01: jwt \u5fc5\u987b\u8bbe\u7f6e exp claim"
+    },
+    {
+      "label": "\u8e29\u5751 #02: \u6570\u636e\u5e93 Session \u5fc5\u987b try/finally close",
+      "file_type": "rationale",
+      "source_file": "lessons/02-db-session-leak.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": "2025-11-15",
+      "author": "ks128",
+      "contributor": null,
+      "id": "02_db_session_leak",
+      "community": 2,
+      "norm_label": "\u8e29\u5751 #02: \u6570\u636e\u5e93 session \u5fc5\u987b try/finally close"
+    },
+    {
+      "label": "\u8e29\u5751 #03: \u9650\u6d41\u5668 SC \u5199\u9519 (off-by-one)",
+      "file_type": "rationale",
+      "source_file": "lessons/03-rate-limiter-off-by-one.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": "2026-05-20",
+      "author": "ks128",
+      "contributor": null,
+      "id": "03_rate_limiter_off_by_one",
+      "community": 1,
+      "norm_label": "\u8e29\u5751 #03: \u9650\u6d41\u5668 sc \u5199\u9519 (off-by-one)"
+    },
+    {
+      "label": "\u6d41\u7a0b #01: Spec Review Checklist (KS-PROC-001)",
+      "file_type": "document",
+      "source_file": "process/01-spec-review-checklist.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "01_spec_review_checklist_ks_proc_001",
+      "community": 1,
+      "norm_label": "\u6d41\u7a0b #01: spec review checklist (ks-proc-001)"
+    },
+    {
+      "label": "\u6d41\u7a0b #02: \u4e8b\u6545\u54cd\u5e94\u6d41\u7a0b (KS-PROC-002)",
+      "file_type": "document",
+      "source_file": "process/02-incident-response.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "02_incident_response_ks_proc_002",
+      "community": 3,
+      "norm_label": "\u6d41\u7a0b #02: \u4e8b\u6545\u54cd\u5e94\u6d41\u7a0b (ks-proc-002)"
+    },
+    {
+      "label": "\u6d41\u7a0b #03: \u53d1\u5e03\u6d41\u7a0b (KS-PROC-003)",
+      "file_type": "document",
+      "source_file": "process/03-release-flow.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "03_release_flow_ks_proc_003",
+      "community": 3,
+      "norm_label": "\u6d41\u7a0b #03: \u53d1\u5e03\u6d41\u7a0b (ks-proc-003)"
+    },
+    {
+      "label": "src/median.py (\u793a\u4f8b\u4ee3\u7801)",
+      "file_type": "code",
+      "source_file": "conventions/01-pure-function-style.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "src_median",
+      "community": 1,
+      "norm_label": "src/median.py (\u793a\u4f8b\u4ee3\u7801)"
+    },
+    {
+      "label": "src/gaussian_noise.py (\u793a\u4f8b\u4ee3\u7801)",
+      "file_type": "code",
+      "source_file": "conventions/01-pure-function-style.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "src_gaussian_noise",
+      "community": 1,
+      "norm_label": "src/gaussian_noise.py (\u793a\u4f8b\u4ee3\u7801)"
+    },
+    {
+      "label": "src/jwt_auth.py (JWT \u9274\u6743\u5b9e\u73b0)",
+      "file_type": "code",
+      "source_file": "conventions/02-auth-required-fields.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "src_jwt_auth",
+      "community": 0,
+      "norm_label": "src/jwt_auth.py (jwt \u9274\u6743\u5b9e\u73b0)"
+    },
+    {
+      "label": "src/db/session.py (DB Session \u5c01\u88c5)",
+      "file_type": "code",
+      "source_file": "conventions/05-context-manager.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "src_db_session",
+      "community": 2,
+      "norm_label": "src/db/session.py (db session \u5c01\u88c5)"
+    },
+    {
+      "label": "tests/test_jwt_auth.py::test_exp_required",
+      "file_type": "code",
+      "source_file": "lessons/01-jwt-exp-claim.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "tests_test_jwt_auth",
+      "community": 0,
+      "norm_label": "tests/test_jwt_auth.py::test_exp_required"
+    },
+    {
+      "label": "rate_limit_check \u51fd\u6570 (\u9650\u6d41\u5668)",
+      "file_type": "code",
+      "source_file": "lessons/03-rate-limiter-off-by-one.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "rate_limit_check",
+      "community": 1,
+      "norm_label": "rate_limit_check \u51fd\u6570 (\u9650\u6d41\u5668)"
+    },
+    {
+      "label": "bcrypt (\u5bc6\u7801\u54c8\u5e0c\u7b97\u6cd5)",
+      "file_type": "concept",
+      "source_file": "conventions/02-auth-required-fields.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "bcrypt",
+      "community": 0,
+      "norm_label": "bcrypt (\u5bc6\u7801\u54c8\u5e0c\u7b97\u6cd5)"
+    },
+    {
+      "label": "argon2 (\u5bc6\u7801\u54c8\u5e0c\u7b97\u6cd5)",
+      "file_type": "concept",
+      "source_file": "conventions/02-auth-required-fields.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "argon2",
+      "community": 0,
+      "norm_label": "argon2 (\u5bc6\u7801\u54c8\u5e0c\u7b97\u6cd5)"
+    },
+    {
+      "label": "JWT decode options.require \u663e\u5f0f\u58f0\u660e",
+      "file_type": "concept",
+      "source_file": "conventions/02-auth-required-fields.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "jwt_decode_require",
+      "community": 0,
+      "norm_label": "jwt decode options.require \u663e\u5f0f\u58f0\u660e"
+    },
+    {
+      "label": "with \u8bed\u53e5 (context manager \u7528\u6cd5)",
+      "file_type": "concept",
+      "source_file": "conventions/05-context-manager.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "context_manager_with",
+      "community": 2,
+      "norm_label": "with \u8bed\u53e5 (context manager \u7528\u6cd5)"
+    },
+    {
+      "label": "SC (Success Criteria) \u624b\u7b97\u9a8c\u8bc1",
+      "file_type": "concept",
+      "source_file": "process/01-spec-review-checklist.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "sc_success_criteria",
+      "community": 1,
+      "norm_label": "sc (success criteria) \u624b\u7b97\u9a8c\u8bc1"
+    },
+    {
+      "label": "Blameless Postmortem",
+      "file_type": "concept",
+      "source_file": "process/02-incident-response.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "postmortem_blameless",
+      "community": 3,
+      "norm_label": "blameless postmortem"
+    }
+  ],
+  "links": [
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "conventions/01-pure-function-style.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "01_pure_function_style_ks_conv_001",
+      "target": "01_spec_review_checklist_ks_proc_001"
+    },
+    {
+      "relation": "references",
+      "confidence": "AMBIGUOUS",
+      "confidence_score": 0.4,
+      "source_file": "process/03-release-flow.md",
+      "source_location": null,
+      "weight": 0.3,
+      "source": "01_pure_function_style_ks_conv_001",
+      "target": "03_release_flow_ks_proc_003"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "conventions/01-pure-function-style.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "01_pure_function_style_ks_conv_001",
+      "target": "src_gaussian_noise"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "conventions/01-pure-function-style.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "01_pure_function_style_ks_conv_001",
+      "target": "src_median"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lessons/01-jwt-exp-claim.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "01_jwt_exp_claim",
+      "target": "02_auth_required_fields_ks_conv_002"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "conventions/02-auth-required-fields.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "02_auth_required_fields_ks_conv_002",
+      "target": "argon2"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "conventions/02-auth-required-fields.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "02_auth_required_fields_ks_conv_002",
+      "target": "bcrypt"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "conventions/02-auth-required-fields.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "02_auth_required_fields_ks_conv_002",
+      "target": "jwt_decode_require"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "conventions/02-auth-required-fields.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "02_auth_required_fields_ks_conv_002",
+      "target": "src_jwt_auth"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "process/03-release-flow.md",
+      "source_location": null,
+      "weight": 0.7,
+      "source": "03_release_flow_ks_proc_003",
+      "target": "02_auth_required_fields_ks_conv_002"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lessons/02-db-session-leak.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "02_db_session_leak",
+      "target": "05_context_manager_ks_conv_005"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "process/03-release-flow.md",
+      "source_location": null,
+      "weight": 0.7,
+      "source": "03_release_flow_ks_proc_003",
+      "target": "05_context_manager_ks_conv_005"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "conventions/05-context-manager.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "05_context_manager_ks_conv_005",
+      "target": "context_manager_with"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "conventions/05-context-manager.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "05_context_manager_ks_conv_005",
+      "target": "src_db_session"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lessons/01-jwt-exp-claim.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "01_jwt_exp_claim",
+      "target": "jwt_decode_require"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lessons/01-jwt-exp-claim.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "01_jwt_exp_claim",
+      "target": "src_jwt_auth"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lessons/01-jwt-exp-claim.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "01_jwt_exp_claim",
+      "target": "tests_test_jwt_auth"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lessons/02-db-session-leak.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "02_db_session_leak",
+      "target": "context_manager_with"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lessons/02-db-session-leak.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "02_db_session_leak",
+      "target": "src_db_session"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "process/01-spec-review-checklist.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "01_spec_review_checklist_ks_proc_001",
+      "target": "03_rate_limiter_off_by_one"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lessons/03-rate-limiter-off-by-one.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "03_rate_limiter_off_by_one",
+      "target": "rate_limit_check"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "process/01-spec-review-checklist.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "01_spec_review_checklist_ks_proc_001",
+      "target": "sc_success_criteria"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.6,
+      "source_file": "process/02-incident-response.md",
+      "source_location": null,
+      "weight": 0.5,
+      "source": "02_incident_response_ks_proc_002",
+      "target": "03_release_flow_ks_proc_003"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "process/02-incident-response.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "02_incident_response_ks_proc_002",
+      "target": "postmortem_blameless"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "jwt_auth_flow",
+      "label": "JWT \u9274\u6743\u5fc5\u586b\u5b57\u6bb5\u6cbb\u7406\u95ed\u73af",
+      "nodes": [
+        "02_auth_required_fields_ks_conv_002",
+        "01_jwt_exp_claim",
+        "src_jwt_auth",
+        "tests_test_jwt_auth",
+        "jwt_decode_require"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "lessons/01-jwt-exp-claim.md"
+    },
+    {
+      "id": "db_session_resource_management",
+      "label": "DB Session \u8d44\u6e90\u7ba1\u7406\u95ed\u73af",
+      "nodes": [
+        "05_context_manager_ks_conv_005",
+        "02_db_session_leak",
+        "src_db_session",
+        "context_manager_with"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "lessons/02-db-session-leak.md"
+    },
+    {
+      "id": "spec_review_quality_gate",
+      "label": "Spec Review \u8d28\u91cf\u95e8\u7981",
+      "nodes": [
+        "01_spec_review_checklist_ks_proc_001",
+        "03_rate_limiter_off_by_one",
+        "sc_success_criteria",
+        "01_pure_function_style_ks_conv_001"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "process/01-spec-review-checklist.md"
+    }
+  ]
+}

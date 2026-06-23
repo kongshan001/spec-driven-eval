@@ -1,0 +1,152 @@
+{
+  "communities": {
+    "0": [
+      "01_jwt_exp_claim",
+      "02_auth_required_fields_ks_conv_002",
+      "argon2",
+      "bcrypt",
+      "jwt_decode_require",
+      "src_jwt_auth",
+      "tests_test_jwt_auth"
+    ],
+    "1": [
+      "01_pure_function_style_ks_conv_001",
+      "01_spec_review_checklist_ks_proc_001",
+      "03_rate_limiter_off_by_one",
+      "rate_limit_check",
+      "sc_success_criteria",
+      "src_gaussian_noise",
+      "src_median"
+    ],
+    "2": [
+      "02_db_session_leak",
+      "05_context_manager_ks_conv_005",
+      "context_manager_with",
+      "src_db_session"
+    ],
+    "3": [
+      "02_incident_response_ks_proc_002",
+      "03_release_flow_ks_proc_003",
+      "postmortem_blameless"
+    ]
+  },
+  "cohesion": {
+    "0": 0.38095238095238093,
+    "1": 0.2857142857142857,
+    "2": 0.8333333333333334,
+    "3": 0.6666666666666666
+  },
+  "gods": [
+    {
+      "id": "02_auth_required_fields_ks_conv_002",
+      "label": "\u89c4\u8303 #02: \u8ba4\u8bc1\u6a21\u5757\u5fc5\u586b\u5b57\u6bb5 (KS-CONV-002)",
+      "degree": 6
+    },
+    {
+      "id": "01_pure_function_style_ks_conv_001",
+      "label": "\u89c4\u8303 #01: Pure Function \u98ce\u683c (KS-CONV-001)",
+      "degree": 4
+    },
+    {
+      "id": "05_context_manager_ks_conv_005",
+      "label": "\u89c4\u8303 #05: \u8d44\u6e90\u5fc5\u987b\u7528 context manager (KS-CONV-005)",
+      "degree": 4
+    },
+    {
+      "id": "01_jwt_exp_claim",
+      "label": "\u8e29\u5751 #01: JWT \u5fc5\u987b\u8bbe\u7f6e exp claim",
+      "degree": 4
+    },
+    {
+      "id": "03_release_flow_ks_proc_003",
+      "label": "\u6d41\u7a0b #03: \u53d1\u5e03\u6d41\u7a0b (KS-PROC-003)",
+      "degree": 4
+    },
+    {
+      "id": "02_db_session_leak",
+      "label": "\u8e29\u5751 #02: \u6570\u636e\u5e93 Session \u5fc5\u987b try/finally close",
+      "degree": 3
+    },
+    {
+      "id": "01_spec_review_checklist_ks_proc_001",
+      "label": "\u6d41\u7a0b #01: Spec Review Checklist (KS-PROC-001)",
+      "degree": 3
+    },
+    {
+      "id": "03_rate_limiter_off_by_one",
+      "label": "\u8e29\u5751 #03: \u9650\u6d41\u5668 SC \u5199\u9519 (off-by-one)",
+      "degree": 2
+    },
+    {
+      "id": "02_incident_response_ks_proc_002",
+      "label": "\u6d41\u7a0b #02: \u4e8b\u6545\u54cd\u5e94\u6d41\u7a0b (KS-PROC-002)",
+      "degree": 2
+    },
+    {
+      "id": "src_jwt_auth",
+      "label": "src/jwt_auth.py (JWT \u9274\u6743\u5b9e\u73b0)",
+      "degree": 2
+    }
+  ],
+  "surprises": [
+    {
+      "source": "\u89c4\u8303 #01: Pure Function \u98ce\u683c (KS-CONV-001)",
+      "target": "\u6d41\u7a0b #03: \u53d1\u5e03\u6d41\u7a0b (KS-PROC-003)",
+      "source_files": [
+        "conventions/01-pure-function-style.md",
+        "process/03-release-flow.md"
+      ],
+      "confidence": "AMBIGUOUS",
+      "relation": "references",
+      "why": "ambiguous connection - not explicitly stated in source; connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "\u6d41\u7a0b #03: \u53d1\u5e03\u6d41\u7a0b (KS-PROC-003)",
+      "target": "\u89c4\u8303 #02: \u8ba4\u8bc1\u6a21\u5757\u5fc5\u586b\u5b57\u6bb5 (KS-CONV-002)",
+      "source_files": [
+        "process/03-release-flow.md",
+        "conventions/02-auth-required-fields.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "\u6d41\u7a0b #03: \u53d1\u5e03\u6d41\u7a0b (KS-PROC-003)",
+      "target": "\u89c4\u8303 #05: \u8d44\u6e90\u5fc5\u987b\u7528 context manager (KS-CONV-005)",
+      "source_files": [
+        "process/03-release-flow.md",
+        "conventions/05-context-manager.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "\u89c4\u8303 #01: Pure Function \u98ce\u683c (KS-CONV-001)",
+      "target": "\u6d41\u7a0b #01: Spec Review Checklist (KS-PROC-001)",
+      "source_files": [
+        "conventions/01-pure-function-style.md",
+        "process/01-spec-review-checklist.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "\u8e29\u5751 #01: JWT \u5fc5\u987b\u8bbe\u7f6e exp claim",
+      "target": "\u89c4\u8303 #02: \u8ba4\u8bc1\u6a21\u5757\u5fc5\u586b\u5b57\u6bb5 (KS-CONV-002)",
+      "source_files": [
+        "lessons/01-jwt-exp-claim.md",
+        "conventions/02-auth-required-fields.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories"
+    }
+  ],
+  "tokens": {
+    "input": 47,
+    "output": 3446
+  }
+}
